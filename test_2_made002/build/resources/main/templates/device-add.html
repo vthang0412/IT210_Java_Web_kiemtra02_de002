@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Device</title>
+</head>
+<body>
+<h2>Add Device</h2>
+
+<form th:action="@{/devices/add}" method="post" th:object="${device}">
+    <div>
+        <label>Device Name</label>
+        <input type="text" th:field="*{deviceName}">
+        <p th:if="${#fields.hasErrors('deviceName')}" th:errors="*{deviceName}"></p>
+    </div>
+
+    <div>
+        <label>Model Code</label>
+        <input type="text" th:field="*{modelCode}">
+        <p th:if="${#fields.hasErrors('modelCode')}" th:errors="*{modelCode}"></p>
+    </div>
+
+    <div>
+        <label>Price</label>
+        <input type="number" step="0.01" th:field="*{price}">
+        <p th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></p>
+    </div>
+
+    <div>
+        <label>Manufacture Date</label>
+        <input type="date" th:field="*{manufactureDate}">
+        <p th:if="${#fields.hasErrors('manufactureDate')}" th:errors="*{manufactureDate}"></p>
+    </div>
+
+    <div>
+        <label>Product Image</label>
+        <input type="text" th:field="*{productImage}">
+        <p th:if="${#fields.hasErrors('productImage')}" th:errors="*{productImage}"></p>
+    </div>
+
+    <div>
+        <label>Brand</label>
+        <select name="brandId">
+            <option th:each="b : ${brands}"
+                    th:value="${b.id}"
+                    th:text="${b.name}">
+            </option>
+        </select>
+    </div>
+
+    <div>
+        <label>Available</label>
+        <input type="checkbox" th:field="*{available}">
+    </div>
+
+    <button type="submit">Add</button>
+    <a th:href="@{/devices}">Back</a>
+</form>
+
+</body>
+</html>

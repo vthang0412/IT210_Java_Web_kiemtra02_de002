@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Devices</title>
+</head>
+<body>
+
+<a th:href="@{/devices/add}" class="btn">Add Device</a>
+
+<p th:if="${msg}" th:text="${msg}"></p>
+<p th:if="${error}" th:text="${error}"></p>
+
+<table border="1" cellspacing="10" cellpadding="10">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>DEVICE NAME</th>
+        <th>MODEL CODE</th>
+        <th>PRICE</th>
+        <th>MANUFACTURE DATE</th>
+        <th>PRODUCT IMG</th>
+        <th>COMPUTER COMPANY</th>
+        <th>AVAILABLE</th>
+        <th>ACTION</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="d : ${devicesList}">
+        <td th:text="${d.id}"></td>
+        <td th:text="${d.deviceName}"></td>
+        <td th:text="${d.modelCode}"></td>
+        <td th:text="${d.price}"></td>
+        <td th:text="${d.manufactureDate}"></td>
+        <td th:text="${d.productImage}"></td>
+        <td th:text="${d.brand.name}"></td>
+        <td th:text="${d.available}"></td>
+        <td>
+            <form th:action="@{/devices/delete/{id}(id=${d.id})}" method="post">
+                <button type="submit" onclick="return confirm('Xoa device nay?')">Delete</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<p th:if="${devicesList.isEmpty()}">Khong tim thay danh sach device</p>
+
+<div class="pagination" th:if="${totalPages > 0}">
+    <a th:if="${currentPage > 0}"
+       th:href="@{/devices(page=${currentPage - 1}, sortField=${sortField}, sortDir=${sortDir})}">
+        Previous
+    </a>
+
+    <span th:each="i : ${#numbers.sequence(0, totalPages - 1)}">
+        <a th:href="@{/devices(page=${i}, sortField=${sortField}, sortDir=${sortDir})}"
+           th:text="${i + 1}"
+           th:classappend="${i == currentPage} ? 'active'">
+        </a>
+    </span>
+
+    <a th:if="${currentPage < totalPages - 1}"
+       th:href="@{/devices(page=${currentPage + 1}, sortField=${sortField}, sortDir=${sortDir})}">
+        Next
+    </a>
+</div>
+
+</body>
+</html>
